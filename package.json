@@ -1,0 +1,29 @@
+{
+  "name": "@agentcontextos/context",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Enforce a structured AI-context layer across software projects",
+  "bin": {
+    "agentcontextos": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "bun build src/cli.ts --outdir dist --target node --external bun",
+    "build:bin": "bun build src/cli.ts --compile --outfile dist/agentcontextos",
+    "dev": "bun run src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format . --write",
+    "test": "bun test",
+    "prepublishOnly": "bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.8.3",
+    "@biomejs/biome": "^1.9.4"
+  },
+  "license": "MIT",
+  "keywords": ["ai", "llm", "context", "sdlc", "developer-tools", "agentcontextos"]
+}
